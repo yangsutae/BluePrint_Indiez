@@ -106,41 +106,20 @@
   };
   addEventListener('hashchange', route);
 
-  /* 숨은 길: 조작부 오른쪽 아랫줄 단추 셋을 3초 안에 왼쪽부터 차례로 누르면 화면이 꺼지고 2026-11-20의 첫 화면(classic/)으로 간다.
-     좁은 화면은 3D 대신 도면의 선 그림(.m-egg)에서 같은 단추 자리를 누른다 */
-  let step = 0, first = 0;
-  const secret = (i, screenOff) => {
-    const now = performance.now();
-    if (i === 0) { step = 1; first = now; return; }
-    step = i === step && now - first < 3000 ? step + 1 : 0;
-    if (step < 3) return;
-    step = 0;
-    if (!screenOff) { setTimeout(() => { location.href = 'classic/index.html'; }, 250); return; }
-    const off = t => {
-      const p = Math.min((t - now) / 350, 1);
-      cab.screen.power(1 - p);
-      if (p < 1) requestAnimationFrame(off); else location.href = 'classic/index.html';
-    };
-    requestAnimationFrame(off);
-  };
+  /* 숨은 길(순서 세기는 home.js): 캐비닛 단추를 누르면 들어가며 켜지고, 순서가 맞으면 화면이 꺼진 뒤 이동한다 */
   canvas.addEventListener('pointerdown', e => {
     const i = cab.pick(e.clientX, e.clientY);
     if (i < 0) return;
     cab.press(i);
-    secret(i, true);
-  });
-  document.querySelectorAll('.m-egg button').forEach((b, i) => b.addEventListener('pointerdown', () => {
-    b.classList.add('lit');
-    setTimeout(() => b.classList.remove('lit'), 220);
-    secret(i, false);
-  }));
-
-  /* 좁은 화면의 "BPI 소개 펼치기": 숨겨 둔 소개 구역을 연다 */
-  const about = document.querySelector('.m-about');
-  if (about) about.addEventListener('click', () => {
-    const open = document.body.classList.toggle('about-open');
-    about.setAttribute('aria-expanded', open);
-    about.textContent = open ? 'BPI 소개 접기' : 'BPI 소개 펼치기';
+    BPISecret(i, go => {
+      const start = performance.now();
+      const off = t => {
+        const p = Math.min((t - start) / 350, 1);
+        cab.screen.power(1 - p);
+        if (p < 1) requestAnimationFrame(off); else go();
+      };
+      requestAnimationFrame(off);
+    });
   });
 
   showLogo();

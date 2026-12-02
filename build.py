@@ -7,7 +7,7 @@
   events/<NN>/event.md          행사 안내(고정: 예면 카드용) → events/next/index.html, events/index.html
   events/<NN>/record.md         행사 기록(제3회부터)         → events/<NN>/index.html
   notice/<날짜>/notice.md       공지                         → notice/<날짜>/index.html, notice/index.html
-그리고 sitemap.xml을 만들고, 손으로 쓰는 index.html과 404.html의 상단바·바닥글 자리를 채운다.
+그리고 sitemap.xml을 만들고, 손으로 쓰는 index.html, 404.html, privacy/index.html의 공통 자리(head, 상단바, 바닥글)를 채운다.
 
 이름이 _로 시작하는 폴더(_template)는 건너뛴다. 고정된 행사(제1·2회)의 페이지는 읽지도 쓰지도 않는다.
 틀린 값이 하나라도 있으면 아무것도 쓰지 않고 틀린 곳을 모두 알린다.
@@ -165,6 +165,8 @@ def root_of(rel):
     return '/' if rel == '404.html' else '../' * rel.count('/')
 
 
+GA_SNIPPET = "<!-- 구글 애널리틱스(GA4). indiez.org에서만 보낸다(로컬 미리보기와 관리 화면은 집계하지 않음). data-ga가 붙은 단추를 누르면 cta_click 이벤트 -->\n<script>\nif (/(^|\\.)indiez\\.org$/.test(location.hostname)) {\n  (function (id) {\n    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);\n    window.dataLayer = window.dataLayer || [];\n    window.gtag = function () { dataLayer.push(arguments); };\n    gtag('js', new Date()); gtag('config', id);\n    document.addEventListener('click', function (e) { var a = e.target.closest('[data-ga]'); if (a) gtag('event', 'cta_click', { cta: a.dataset.ga }); });\n  })('{{ga_id}}');\n}\n</script>\n"
+
 # 좁은 화면의 아래 막대 단추와 첫 화면 바로가기 묶음. main()이 다음 행사와 게임으로 채운다({{root}}는 페이지마다 바뀐다)
 EXTRA = {'dock_main': '', 'home': ''}
 
@@ -176,6 +178,10 @@ def layout(page, rel):
     values = {'root': root_of(rel), **{k: esc(SITE[k]) for k in ('kakao', 'discord', 'email')}}
     values['sns'] = fill(raw('sns'), values)
     values['menu'] = raw('menu')
+    url = SITE['url'] + re.sub(r'(^|/)index\.html$', r'\1', rel) if rel != '404.html' else ''
+    values['verify'] = ''.join(f'<meta name="{n}" content="{esc(SITE[k])}">\n' for k, n in (('google_verification', 'google-site-verification'), ('naver_verification', 'naver-site-verification')) if SITE.get(k))
+    values['og_url'] = f'<meta property="og:url" content="{url}">\n' if url else ''
+    values['ga'] = GA_SNIPPET.replace('{{ga_id}}', esc(SITE['ga'])) if SITE.get('ga') else ''
     values['dock'] = fill(raw('dock'), {**values, 'dock_main': fill(EXTRA['dock_main'], values)})
 
     def swap(m):
@@ -190,7 +196,19 @@ def layout(page, rel):
         head = f'<!-- @{name} {key} -->' if key else f'<!-- @{name} -->'
         return f'{indent}{head}\n{indent}{inner}\n{indent}<!-- /@{name} -->'
 
-    return re.sub(r'([ \t]*)<!-- @(header|footer|sns|menu|home)(?: (\w+))? -->.*?<!-- /@\2 -->', swap, page, flags=re.S)
+    return re.sub(r'([ \t]*)<!-- @(head|header|footer|sns|menu|home)(?: (\w+))? -->.*?<!-- /@\2 -->', swap, page, flags=re.S)
+
+
+def changed(path):
+    """사이트맵 날짜: 그 파일의 마지막 git 커밋일. git에 없거나 고친 뒤 아직 커밋 전이면 파일을 고친 날"""
+    import subprocess
+    mtime = dt.date.fromtimestamp(path.stat().st_mtime)
+    try:
+        r = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path.name], cwd=path.parent, capture_output=True, text=True, timeout=10)
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--', path.name], cwd=path.parent, capture_output=True, text=True, timeout=10).stdout.strip()
+        return mtime if dirty or not r.stdout.strip() else dt.date.fromisoformat(r.stdout.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return mtime
 
 
 def parse_day(value, where, errors):
@@ -360,12 +378,12 @@ def next_page(e, games, errors):
                  fact('신청 마감', f'<strong><time datetime="{until}">{esc(deadline_text)}</time></strong>')]
         button = ''
         if m.get('신청'):
-            button = f'<a class="btn btn-primary" href="{esc(m["신청"])}" target="_blank" rel="noopener" data-until="{until}">참가 신청하기<span class="sr-only"> (새 창)</span></a>\n    '
+            button = f'<a class="btn btn-primary" href="{esc(m["신청"])}" target="_blank" rel="noopener" data-until="{until}" data-ga="apply-next">참가 신청하기<span class="sr-only"> (새 창)</span></a>\n    '
             if until != end_iso:
                 button += f'<p class="side-note" hidden data-from="{until}" data-until="{end_iso}">신청이 마감되었습니다.</p>\n    '
         button += f'<p class="side-note" hidden data-from="{end_iso}"><span class="sent">행사 종료.</span> <span class="sent">기록은 정리해서 공지사항에 올립니다.</span></p>'
         ld = {'@context': 'https://schema.org', '@type': 'Event', 'name': f'제{n}회 BluePrint Indiez 포럼',
-              'alternateName': f'제{n}회 블루프린트 인디즈(BPI) 포럼', 'description': plain(intro, 200) or m['제목'],
+              'alternateName': f'제{n}회 블루프린트 인디즈(BPI) 포럼', 'description': plain(intro, 200) or m['제목'].rstrip(',·. '),
               'url': SITE['url'] + 'events/next/', 'startDate': iso(day, start), 'endDate': end_iso,
               'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
               'isAccessibleForFree': m['참가비'] == '무료',
@@ -378,7 +396,7 @@ def next_page(e, games, errors):
         description = f'{day.year}년 {ko_day(day)}, {m["장소"]}에서 열리는 제{n}회 블루프린트 인디즈(BluePrint Indiez, BPI) 포럼. 참가비 {m["참가비"]}.'
         og_description = f'{dotted(day)} {WEEK_KO[day.weekday()]} {start}~{end} · {m["장소"]}. 참가비 {m["참가비"]}.'
     return {
-        'head_title': esc(f'다음 행사 — {m["제목"]} 안내 · 블루프린트 인디즈(BluePrint Indiez, BPI)'),
+        'head_title': esc(f'다음 행사 — {m["제목"].rstrip(",·. ")} 안내 · 블루프린트 인디즈(BluePrint Indiez, BPI)'),
         'description': esc(description), 'og_description': esc(og_description), 'jsonld': jsonld,
         'title': esc(m['제목']), 'subtitle': esc(m.get('부제', '')), 'lead': md(intro, '../../'), 'poster': poster,
         'facts': '\n      '.join(facts), 'button': button,
@@ -468,9 +486,9 @@ def mobile_parts(nxt, games):
         dock = f'<a class="dock-go" href="{R}events/next/index.html"{later}><strong>다음 행사 보기</strong><small>{label} · {when}</small></a>'
         apply = ''
         if m.get('신청'):
-            dock = (f'<a class="dock-go" href="{esc(m["신청"])}" target="_blank" rel="noopener" data-until="{until}"><strong>{label} 신청</strong>'
+            dock = (f'<a class="dock-go" href="{esc(m["신청"])}" target="_blank" rel="noopener" data-until="{until}" data-ga="apply-dock"><strong>{label} 신청</strong>'
                     f'<small>{when} · {esc(deadline_text)}</small><span class="sr-only"> (새 창)</span></a>\n  ' + dock)
-            apply = f'<a class="m-btn primary" href="{esc(m["신청"])}" target="_blank" rel="noopener" data-until="{until}">참가 신청<span class="sr-only"> (새 창)</span></a>'
+            apply = f'<a class="m-btn primary" href="{esc(m["신청"])}" target="_blank" rel="noopener" data-until="{until}" data-ga="apply-home">참가 신청<span class="sr-only"> (새 창)</span></a>'
         place = ' '.join(filter(None, [m['장소'], m.get('장소 상세')]))
         card = (f'<section class="m-next" aria-labelledby="m-next-title">\n'
                 f'        <p class="m-kicker">다음 행사</p>\n'
@@ -598,7 +616,19 @@ def main():
     for g in games:
         image = g.get('cover') or g.get('poster') or 'assets/img/og.png'
         values = {'id': g['id'], 'title': g['title'], 'summary': g['summary'], 'image': SITE['url'] + image}
-        pages[f'games/{g["id"]}/index.html'] = re.sub(r'\{\{(\w+)\}\}', lambda m: html.escape(values[m[1]]), page)
+        out = re.sub(r'\{\{(\w+)\}\}', lambda m: m[0] if m[1] == 'jsonld' else html.escape(values[m[1]]), page)
+        # 스크립트 없이 읽는 검색 로봇용 머리(game-page.js가 열리면 지우고 다시 그린다)와 VideoGame 구조화 데이터
+        static = f'<div><h1>{esc(g["title"])}</h1><p class="lead">{esc(g["team"])} · {esc(g["summary"])}</p></div>'
+        ld = {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': g['title'], 'description': g['summary'],
+              'url': f'{SITE["url"]}games/{g["id"]}/', 'image': SITE['url'] + image,
+              'author': {'@type': 'Organization', 'name': g['team']}, 'inLanguage': 'ko'}
+        if g.get('genre'):
+            ld['genre'] = g['genre']
+        if g.get('platforms'):
+            ld['gamePlatform'] = g['platforms']
+        out = out.replace('<div class="wrap hero-grid" id="game-head"></div>', f'<div class="wrap hero-grid" id="game-head">{static}</div>', 1)
+        out = out.replace('{{jsonld}}', '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '\n</script>', 1)
+        pages[f'games/{g["id"]}/index.html'] = out
     bpi_events = {e['id']: {'name': f'제{e["no"]}회', 'date': dotted(e['date']) if e['date'] else '', 'url': event_url(e)} for e in events.values()}
     pages['assets/data/games.js'] = ('/* build.py가 만든 파일. 고치지 말고 games/<id>/game.json과 events/<NN>/event.md를 고친다 */\n'
                                      f'window.BPI_EVENTS = {json.dumps(bpi_events, ensure_ascii=False, indent=2)};\n'
@@ -639,13 +669,15 @@ def main():
         return 1
 
     # 사이트맵: 날짜는 원본 파일을 마지막으로 고친 날
-    mtime = lambda *ps: max(dt.date.fromtimestamp(p.stat().st_mtime) for p in ps).isoformat()
+    mtime = lambda *ps: max(changed(p) for p in ps).isoformat()
     urls = [('', mtime(ROOT / 'index.html')),
             ('events/', mtime(*[e['folder'] / 'event.md' for e in shown]) if shown else today.isoformat()),
             ('events/next/', mtime(nxt['folder'] / 'event.md') if nxt else today.isoformat())]
     urls += [(f'events/{e["id"]}/', mtime(e['folder'] / ('index.html' if e['frozen'] else 'record.md'))) for e in shown]
+    urls += [('privacy/', mtime(ROOT / 'privacy/index.html'))]
     urls += [('notice/', mtime(*[n['src'] for n in notices]) if notices else today.isoformat())]
     urls += [(f'notice/{n["id"]}/', mtime(n['src'])) for n in notices]
+    urls += [(f'games/{g["id"]}/', mtime(ROOT / 'games' / g['id'] / 'game.json')) for g in games]
     pages['sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                             + ''.join(f'  <url><loc>{SITE["url"]}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
 
@@ -665,8 +697,19 @@ def main():
         'events': '\n'.join(lines),
         'records': '\n'.join(f'- [제{e["no"]}회 포럼 기록]({SITE["url"]}events/{e["id"]}/): {dotted(e["date"])} 포럼의 사진 기록' for e in shown)})
 
+    # 네이버 서치어드바이저용 RSS: 공지 최신 20개
+    rfc = lambda d: dt.datetime(d.year, d.month, d.day, 9, 0, tzinfo=dt.timezone(dt.timedelta(hours=9))).strftime('%a, %d %b %Y %H:%M:%S +0900')
+    items = ''.join(
+        f'  <item><title>{esc(n["title"])}</title><link>{SITE["url"]}notice/{n["id"]}/</link><guid>{SITE["url"]}notice/{n["id"]}/</guid>'
+        f'<pubDate>{rfc(n["date"])}</pubDate><description>{esc(plain(n["body"], 300))}</description></item>\n'
+        for n in notices[:20] if n['date'])
+    pages['rss.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n'
+                        f'  <title>블루프린트 인디즈(BluePrint Indiez) 공지사항</title>\n  <link>{SITE["url"]}notice/</link>\n'
+                        '  <description>부산·울산·경남 게임 커뮤니티 블루프린트 인디즈(BPI)의 행사 모집과 기록 공개 소식</description>\n'
+                        '  <language>ko</language>\n' + items + '</channel>\n</rss>\n')
+
     # 손으로 쓰는 페이지는 상단바·바닥글 자리만 채운다
-    for rel in ('index.html', '404.html'):
+    for rel in ('index.html', '404.html', 'privacy/index.html'):
         pages[rel] = tpl(rel)
 
     written = 0

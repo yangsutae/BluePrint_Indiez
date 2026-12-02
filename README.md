@@ -49,6 +49,22 @@ indiez.org의 정본입니다(2026-12 캐비닛 판). 첫 화면은 아케이드
 
 카카오톡, 디스코드, 문의 메일 주소는 `site.json`에서 고칩니다. 상단바, 바닥글, 로고 단추, 휴대폰의 메뉴 단추와 아래 막대 모양은 `_layout/`에서 고칩니다. 둘 다 모든 페이지에 같이 반영됩니다. 첫 화면 본문에 따로 적힌 링크(소식의 카카오톡, 협업 제안 메일)와 고정된 지난 기록은 반영되지 않습니다.
 
+## 검색 노출과 방문 분석
+
+`site.json`에 값을 넣고 빌드하면 모든 공개 페이지의 `<head>`(`_layout/head.html`)에 들어갑니다.
+
+| 값 | 어디서 받나 | 하는 일 |
+|---|---|---|
+| `google_verification` | Google Search Console → 속성 추가 → URL 접두어 `https://indiez.org/` → HTML 태그 방식의 `content` 값 | 구글에 사이트 소유 확인 |
+| `naver_verification` | 네이버 서치어드바이저 → 사이트 등록 → HTML 태그 방식의 `content` 값 | 네이버에 사이트 소유 확인 |
+| `ga` | Google Analytics → GA4 속성 → 데이터 스트림(웹, `https://indiez.org`)의 측정 ID `G-…` | 방문 집계. 주소가 indiez.org일 때만 보내므로 로컬 미리보기와 관리 화면은 집계되지 않음 |
+
+등록한 뒤 두 곳 모두에 `https://indiez.org/sitemap.xml`을 제출하고, 네이버에는 `https://indiez.org/rss.xml`(공지 RSS)도 제출합니다. GA4에서는 Search Console을 연결하면 검색어별 유입을 같이 볼 수 있습니다.
+
+GA4 기본 설정(향상된 측정)으로 페이지 조회와 바깥 링크 클릭(신청 폼, 카카오톡, 디스코드)이 잡힙니다. 신청 단추에는 `data-ga`가 붙어 있어 어느 자리에서 눌렀는지 `cta_click` 이벤트로 따로 남습니다(`apply-next` 다음 행사 페이지, `apply-dock` 휴대폰 아래 막대, `apply-home` 휴대폰 첫 화면 카드). 쿠키 사용과 거부 방법은 개인정보 처리방침(`privacy/index.html`)에 적혀 있습니다.
+
+빌드가 검색용으로 함께 만드는 것: 페이지마다 `og:url`, `og:site_name`, `og:locale`, `sitemap.xml`(날짜는 git 마지막 커밋일), `rss.xml`, `llms.txt`, 게임 상세의 VideoGame 구조화 데이터와 스크립트 없이 읽히는 제목. 첫 화면의 WebSite·Organization 구조화 데이터(`sameAs`에 디스코드와 카카오톡)는 `index.html`에 직접 적혀 있습니다.
+
 ## 휴대폰 화면 (820px 이하)
 
 휴대폰에서는 자세한 설명보다 바로 움직이는 것을 앞에 둡니다.
@@ -57,6 +73,7 @@ indiez.org의 정본입니다(2026-12 캐비닛 판). 첫 화면은 아케이드
 - 모든 페이지 아래에 막대가 붙습니다(`_layout/dock.html`). 다음 행사 신청을 받는 동안은 "제N회 포럼 신청", 마감 뒤나 회차가 없을 때는 "다음 행사 보기"이고, 옆에 카카오톡·디스코드 단추가 있습니다. 내용은 빌드가 `event.md`에서 채웁니다.
 - 첫 화면 맨 위는 3D 캐비닛 대신 2026-11-20 첫 화면 같은 도면입니다. 키컬러 격자와 두 겹 테두리 위에 표제, 빗금 로고, 손글씨 로그라인과 설명, 선으로 그린 캐비닛을 적습니다(`index.html`의 `.m-sheet`). 그 아래로 다음 행사 카드, 전시된 게임 줄, 지난 행사·공지 바로가기가 이어집니다. 긴 소개 구역은 "BPI 소개 펼치기"로 엽니다. 이 묶음은 `index.html`의 `<!-- @home -->` 자리에 빌드가 넣습니다.
 - 게임 보기에서 게임을 누르면 CD 연출 없이 바로 상세로 갑니다.
+- 3D 라이브러리(three.js)는 휴대폰 첫머리에서 받지 않고, 게임 보기로 갈 때 받습니다(`assets/js/home.js`). 넓은 화면은 바로 받습니다.
 - 다음 행사 페이지의 참여 방식, 시간표, 전시 예정작은 접혀 있고 제목을 누르면 펼쳐집니다.
 
 넓은 화면의 모습은 이 규칙들과 상관없이 그대로입니다.
@@ -73,12 +90,13 @@ indiez.org의 정본입니다(2026-12 캐비닛 판). 첫 화면은 아케이드
 ├─ build.py                  원본으로 페이지를 만든다. 틀린 값이 있으면 아무것도 쓰지 않고 틀린 곳을 알린다
 ├─ 열기.cmd, 관리.cmd
 ├─ admin/                    관리 프로그램(server.py, 화면). 배포에 넣지 않는다
-├─ _layout/                  상단바(header), 바닥글(footer), 로고 단추(sns), 메뉴 단추(menu), 아래 막대(dock), llms.txt 양식
+├─ _layout/                  공통 head(검색·분석 태그), 상단바(header), 바닥글(footer), 로고 단추(sns), 메뉴 단추(menu), 아래 막대(dock), llms.txt 양식
 ├─ _휴지통/                   관리 화면에서 지운 것. 배포에 넣지 않는다
 ├─ tools/photos.py           행사 사진 줄이기
 ├─ index.html                첫 화면(손으로 씀). 로고 단추, 메뉴 단추, 휴대폰 바로가기, 바닥글 자리만 build.py가 채운다
 ├─ classic/index.html        숨은 페이지: 2026-11-20 첫 화면(고치지 않음)
 ├─ 404.html                  손으로 씀. 상단바 자리만 build.py가 채운다
+├─ privacy/index.html        개인정보 처리방침(손으로 씀). 바닥글 문의 칸에서 들어온다. 신청 폼 문항이나 수집 항목이 바뀌면 같이 고친다
 ├─ main/index.html           index.html로 넘김
 ├─ games/
 │  ├─ _template/             새 게임 양식
@@ -107,7 +125,7 @@ indiez.org의 정본입니다(2026-12 캐비닛 판). 첫 화면은 아케이드
 │  ├─ data/games.js          게임 목록과 회차(생성)
 │  ├─ lib/three.min.js
 │  └─ img/                   로고, 파비콘, events/01·02(지난 기록 사진, 그대로)
-├─ sitemap.xml, llms.txt     생성
+├─ sitemap.xml, rss.xml, llms.txt  생성
 └─ favicon.ico, robots.txt(관리 화면은 검색 제외), CNAME, .nojekyll
 ```
 
@@ -118,7 +136,7 @@ indiez.org의 정본입니다(2026-12 캐비닛 판). 첫 화면은 아케이드
 - `games/<id>/index.html`, `assets/data/games.js`
 - `events/index.html`, `events/next/index.html`, `events/<NN>/index.html`(제3회부터)
 - `notice/index.html`, `notice/<날짜>/index.html`
-- `sitemap.xml`, `llms.txt`(고정 소개는 `_layout/llms.txt`에서 고친다)
+- `sitemap.xml`, `rss.xml`, `llms.txt`(고정 소개는 `_layout/llms.txt`에서 고친다)
 - `index.html`과 `404.html`의 `<!-- @… -->` 표시 사이
 
 ## 지난 기록은 고정
@@ -136,10 +154,10 @@ BPI 저장소에는 관리 프로그램과 빌드 도구까지 모두 넣습니�
 - 다음 행사(`events/<NN>/event.md`)의 신청 폼 주소와 날짜가 실제 값인지. 양식 값 그대로면 휴대폰 아래 막대와 첫 화면 카드에도 그대로 나갑니다.
 - `python build.py`가 오류 없이 끝나는지.
 - 휴대폰 폭(390px)과 넓은 화면에서 첫 화면, 다음 행사, 공지를 한 번씩 열어 보기.
+- 처음 배포할 때만: `site.json`의 `google_verification`, `naver_verification`, `ga` 값을 채웠는지(비어 있어도 사이트는 돌아가고 해당 태그만 빠짐). 배포 저장소의 `.gitignore`에 `__pycache__/`와 `_휴지통/`이 있는지. 개인정보 처리방침의 시행일을 실제 배포일로 맞췄는지.
 
 ## 정해지지 않은 것
 
-- 게임 상세 페이지는 양식의 `noindex`를 물려받고 사이트맵에도 없습니다. 검색에 노출할지는 따로 정합니다.
 - 제1회 기록과 404 화면 본문의 소개 링크는 `main/`을 가리키고, 그 주소가 첫 화면으로 넘겨 줍니다.
 - 관리 프로그램은 Windows용 실행 파일(`관리.cmd`)만 있습니다. Mac에서는 사이트 폴더에서 `python3 admin/server.py`를 실행합니다.
 - 휴대폰 첫 화면의 다음 행사 카드는 남은 날수(D-day)를 보이지 않습니다. 빌드한 날 기준으로 굳어 버리기 때문입니다.

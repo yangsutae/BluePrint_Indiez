@@ -15,13 +15,20 @@
 <meta property="og:image:alt" content="BluePrint Indiez 로고">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#23466A">
+<!-- @head -->
+<meta property="og:site_name" content="블루프린트 인디즈(BluePrint Indiez)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://indiez.org/">
+<link rel="alternate" type="application/rss+xml" title="블루프린트 인디즈 공지사항" href="https://indiez.org/rss.xml">
+
+<!-- /@head -->
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebSite", "@id": "https://indiez.org/#website", "name": "BluePrint Indiez", "alternateName": ["BPI", "블루프린트 인디즈"], "url": "https://indiez.org/", "inLanguage": "ko", "publisher": {"@id": "https://indiez.org/#organization"}}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Organization", "@id": "https://indiez.org/#organization", "name": "BluePrint Indiez", "alternateName": ["블루프린트 인디즈", "BPI"], "url": "https://indiez.org/", "logo": "https://indiez.org/assets/img/icon-192.png", "description": "부산·울산·경남을 거점으로, 다양한 개발자가 각자의 작업을 공유하고 함께 만들어 가는 게임 커뮤니티입니다.", "areaServed": [{"@type": "AdministrativeArea", "name": "부산광역시"}, {"@type": "AdministrativeArea", "name": "울산광역시"}, {"@type": "AdministrativeArea", "name": "경상남도"}], "foundingDate": "2026-10", "email": "yangsutae@indiez.org"}
+{"@context": "https://schema.org", "@type": "Organization", "@id": "https://indiez.org/#organization", "name": "BluePrint Indiez", "alternateName": ["블루프린트 인디즈", "BPI"], "url": "https://indiez.org/", "logo": "https://indiez.org/assets/img/icon-192.png", "description": "부산·울산·경남을 거점으로, 다양한 개발자가 각자의 작업을 공유하고 함께 만들어 가는 게임 커뮤니티입니다.", "areaServed": [{"@type": "AdministrativeArea", "name": "부산광역시"}, {"@type": "AdministrativeArea", "name": "울산광역시"}, {"@type": "AdministrativeArea", "name": "경상남도"}], "foundingDate": "2026-10", "email": "yangsutae@indiez.org", "sameAs": ["https://discord.gg/ySNvdUEPtg", "https://invite.kakao.com/tc/2BYLO0beM5"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,7 +169,7 @@
   </div>
   <div>
     <h2>문의</h2>
-    <ul><li><a href="mailto:yangsutae@indiez.org">yangsutae@indiez.org</a></li></ul>
+    <ul><li><a href="mailto:yangsutae@indiez.org">yangsutae@indiez.org</a></li><li><a href="privacy/index.html">개인정보 처리방침</a></li></ul>
   </div>
 </footer>
 <nav class="dock" aria-label="바로가기">
@@ -178,11 +185,8 @@ document.currentScript.previousElementSibling.querySelectorAll('[data-until], [d
 </script>
 <!-- /@footer -->
 
-<script src="assets/lib/three.min.js"></script>
 <script src="assets/js/event-state.js"></script>
-<script src="assets/data/games.js"></script>
-<script src="assets/js/cabinet.js"></script>
-<script src="assets/js/games.js"></script>
-<script src="assets/js/intro.js"></script>
+<!-- 3D와 게임 보기 스크립트는 home.js가 필요할 때 받는다(좁은 화면 첫머리에서는 받지 않음) -->
+<script src="assets/js/home.js"></script>
 </body>
 </html>

@@ -24,6 +24,7 @@
   /* 게임 상세 */
   var head = document.getElementById('game-head');
   if (head) {
+    head.textContent = '';   // 빌드가 검색 로봇용으로 넣어 둔 머리를 지우고 다시 그린다
     var id = document.body.dataset.game;
     var g = games.filter(function (x) { return x.id === id; })[0];
     var listUrl = root + 'index.html#games';
