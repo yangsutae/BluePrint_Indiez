@@ -140,6 +140,96 @@ window.BPI_GAMES = [
     ]
   },
   {
+    "id": "roulette-warrior",
+    "title": "룰렛전사김전사",
+    "team": "GIZMO",
+    "summary": "정해진 운명을 운과 도박으로 이겨내라 도파민 폭발 액션 로그라이트",
+    "events": [
+      "02"
+    ],
+    "genre": [
+      "액션",
+      "로그라이트"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "poster": "games/roulette-warrior/img/poster.jpg",
+    "cover": "games/roulette-warrior/img/cover.jpg",
+    "shots": [
+      {
+        "src": "games/roulette-warrior/img/shot1.jpg",
+        "alt": "룰렛전사김전사: 제1군단장 뇌신 토르가와 싸우는 보스전"
+      },
+      {
+        "src": "games/roulette-warrior/img/shot2.jpg",
+        "alt": "룰렛전사김전사: 세 가지 가운데 하나를 고르는 권능 선택 화면"
+      },
+      {
+        "src": "games/roulette-warrior/img/shot3.jpg",
+        "alt": "룰렛전사김전사: 숲 던전에서 늑대와 마주친 김전사"
+      },
+      {
+        "src": "games/roulette-warrior/img/shot4.jpg",
+        "alt": "룰렛전사김전사: 숲 던전 시작방의 스타트 룰렛"
+      },
+      {
+        "src": "games/roulette-warrior/img/shot5.jpg",
+        "alt": "룰렛전사김전사: 여우 석상 앞에 상자가 놓인 악세서리 보상방"
+      },
+      {
+        "src": "games/roulette-warrior/img/shot6.jpg",
+        "alt": "룰렛전사김전사: 빛나는 기둥이 선 숲 던전의 방"
+      },
+      {
+        "src": "games/roulette-warrior/img/shot7.jpg",
+        "alt": "룰렛전사김전사: 돌기둥에 둘러싸인 숲 던전의 제단"
+      }
+    ],
+    "links": [
+      {
+        "label": "웹사이트",
+        "url": "https://warriorkim.gizmogames.dev/"
+      },
+      {
+        "label": "Discord",
+        "url": "https://discord.gg/xAANetK44E"
+      }
+    ],
+    "developers": [
+      {
+        "name": "이효근",
+        "affiliation": "GIZMO",
+        "part": "기획, 메인 아트",
+        "email": "hyogeun@gizmogames.dev"
+      },
+      {
+        "name": "서한결",
+        "affiliation": "GIZMO",
+        "part": "아트",
+        "email": ""
+      },
+      {
+        "name": "조성민",
+        "affiliation": "GIZMO",
+        "part": "메인 프로그래머",
+        "email": ""
+      },
+      {
+        "name": "이성빈",
+        "affiliation": "GIZMO",
+        "part": "프로그래머",
+        "email": ""
+      },
+      {
+        "name": "박시은",
+        "affiliation": "GIZMO",
+        "part": "아트",
+        "email": ""
+      }
+    ]
+  },
+  {
     "id": "torizon-telecom",
     "title": "Torizon Telecom",
     "team": "SkagoGames",
