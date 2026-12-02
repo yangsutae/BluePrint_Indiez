@@ -1,0 +1,61 @@
+{
+  "title": "Codexia (코덱시아)",
+  "team": "Nofect",
+  "summary": "신이 되기 위해 지하세계를 탐험하며 카드를 모으는 덱빌딩 로그라이크",
+  "events": [
+    "02"
+  ],
+  "genre": [
+    "덱빌딩 로그라이크",
+    "턴제 전략"
+  ],
+  "platforms": [
+    "Windows"
+  ],
+  "poster": "img/poster.jpg",
+  "cover": "img/cover.jpg",
+  "shots": [
+    {
+      "src": "img/shot1.jpg",
+      "alt": "Codexia: 추억이 깃든 항아리와 싸우며 슬롯에 카드를 놓는 전투 화면"
+    },
+    {
+      "src": "img/shot2.jpg",
+      "alt": "Codexia: 골드, 카드, 신앙, 상점 노드가 길로 이어진 지하세계 지도"
+    },
+    {
+      "src": "img/shot3.jpg",
+      "alt": "Codexia: 코인 넷을 굴린 뒤 Fold, Call, Raise 가운데 하나를 고르는 화면"
+    },
+    {
+      "src": "img/shot4.jpg",
+      "alt": "Codexia: 제단에서 속공 카드를 속공+로 강화하는 카드 강화 화면"
+    }
+  ],
+  "developers": [
+    {
+      "name": "황지수",
+      "affiliation": "동의대학교",
+      "part": "PM, 게임 기획",
+      "email": "boardwheelet@gmail.com"
+    },
+    {
+      "name": "김민재",
+      "affiliation": "동의대학교",
+      "part": "프로그래밍",
+      "email": "alswo326041@gmail.com"
+    },
+    {
+      "name": "김민성",
+      "affiliation": "동의대학교",
+      "part": "게임 기획, 사운드",
+      "email": "k50273924@gmail.com"
+    },
+    {
+      "name": "송의찬",
+      "affiliation": "배재대학교",
+      "part": "그래픽 디자인",
+      "email": "euichan1025@gmail.com"
+    }
+  ]
+}
