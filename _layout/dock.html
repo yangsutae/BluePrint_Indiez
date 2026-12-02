@@ -1,0 +1,11 @@
+<nav class="dock" aria-label="바로가기">
+  {{dock_main}}
+  {{sns}}
+</nav>
+<script>
+/* 좁은 화면 아래 막대: 신청 마감이 지나면 신청 단추 대신 다음 행사 보기를 보인다(event-state.js와 같은 규칙) */
+document.currentScript.previousElementSibling.querySelectorAll('[data-until], [data-from]').forEach(function (el) {
+  var now = Date.now(), until = el.dataset.until, from = el.dataset.from;
+  el.hidden = Boolean((until && now >= Date.parse(until)) || (from && now < Date.parse(from)));
+});
+</script>

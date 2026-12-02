@@ -1,0 +1,56 @@
+{
+  "title": "Torizon Telecom",
+  "team": "SkagoGames",
+  "summary": "텍스트 세계를 탈출하는 텍스트 그래픽 FPS",
+  "poster": "img/poster.jpg",
+  "genre": [
+    "FPS",
+    "슈팅"
+  ],
+  "platforms": [
+    "Windows",
+    "Steam"
+  ],
+  "events": [
+    "01"
+  ],
+  "cover": "img/cover.jpg",
+  "shots": [
+    {
+      "src": "img/shot0.jpg",
+      "alt": "Torizon Telecom: 초록 Wall 글자 벽이 늘어선 복도의 캠페인 장면"
+    },
+    {
+      "src": "img/shot1.jpg",
+      "alt": "Torizon Telecom: Wall과 Floor 글자로 지은 복도에서 권총을 든 캠페인 장면"
+    },
+    {
+      "src": "img/shot2.jpg",
+      "alt": "Torizon Telecom: Building 글자로 지은 건물 사이에서 붉은 화살표가 날아오는 캠페인 장면"
+    },
+    {
+      "src": "img/shot3.jpg",
+      "alt": "Torizon Telecom: 글자로 이루어진 넓은 구역을 내려다보는 캠페인 장면"
+    },
+    {
+      "src": "img/shot4.jpg",
+      "alt": "Torizon Telecom: 무기 선택 바퀴를 연 멀티플레이 장면"
+    },
+    {
+      "src": "img/shot5.jpg",
+      "alt": "Torizon Telecom: 체력이 위험 단계라 화면이 주황빛으로 물든 멀티플레이 장면"
+    },
+    {
+      "src": "img/shot6.jpg",
+      "alt": "Torizon Telecom: 도끼로 적을 맞혀 Hit 150이 뜬 멀티플레이 장면"
+    }
+  ],
+  "developers": [
+    {
+      "name": "최예찬 (!CyberApex)",
+      "affiliation": "SkagoGames",
+      "part": "대표",
+      "email": "jacksoworld@naver.com"
+    }
+  ]
+}

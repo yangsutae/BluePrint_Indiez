@@ -1,0 +1,91 @@
+{
+  "title": "게임 이름",
+  "team": "팀 이름",
+  "summary": "한 줄 소개. 목록과 상세 머리에 보인다.",
+  "events": [
+    "01",
+    "02"
+  ],
+  "genre": [
+    "장르"
+  ],
+  "platforms": [
+    "Windows",
+    "Android"
+  ],
+  "poster": "img/poster.svg",
+  "cover": "img/cover.svg",
+  "shots": [
+    {
+      "src": "img/shot1.svg",
+      "alt": "화면 그림 1"
+    },
+    {
+      "src": "img/shot2.svg",
+      "alt": "화면 그림 2"
+    },
+    {
+      "src": "img/shot3.svg",
+      "alt": "화면 그림 3"
+    },
+    {
+      "src": "img/shot4.svg",
+      "alt": "화면 그림 4"
+    }
+  ],
+  "video": "https://youtu.be/영상주소",
+  "links": [
+    {
+      "label": "웹사이트",
+      "url": "https://example.com/"
+    },
+    {
+      "label": "Steam",
+      "url": "https://store.steampowered.com/"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/"
+    },
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/"
+    },
+    {
+      "label": "Twitch",
+      "url": "https://www.twitch.tv/"
+    }
+  ],
+  "developers": [
+    {
+      "name": "이름",
+      "affiliation": "소속",
+      "part": "파트",
+      "email": "name@example.com"
+    },
+    {
+      "name": "이름",
+      "affiliation": "소속",
+      "part": "파트",
+      "email": "name@example.com"
+    },
+    {
+      "name": "이름",
+      "affiliation": "소속",
+      "part": "파트",
+      "email": ""
+    }
+  ]
+}

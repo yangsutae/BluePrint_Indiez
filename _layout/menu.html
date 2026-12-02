@@ -1,0 +1,10 @@
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="메뉴 열기"><span aria-hidden="true"></span></button>
+<script>
+/* 좁은 화면의 메뉴 단추: 상단바가 화면 전체로 펼쳐진다. 링크를 누르거나 Esc를 누르면 닫힌다 */
+(function (b) {
+  function set(open) { document.body.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); }
+  b.addEventListener('click', function () { set(!document.body.classList.contains('menu-open')); });
+  b.parentElement.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})(document.currentScript.previousElementSibling);
+</script>

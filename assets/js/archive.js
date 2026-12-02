@@ -16,7 +16,8 @@ function showPhoto(index) {
   enlargedImage.alt = link.querySelector('img').alt;
   caption.textContent = link.closest('figure').querySelector('figcaption').firstElementChild?.textContent
     || link.closest('figure').querySelector('figcaption').textContent;
-  count.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${album.length} · FORUM 01`;
+  // 회차 표시는 확대 창의 data-label에서 읽는다. 없으면 제1회 기록(만든 시점 그대로)의 값
+  count.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${album.length} · ${lightbox.dataset.label || 'FORUM 01'}`;
 }
 
 if (typeof lightbox.showModal === 'function') {

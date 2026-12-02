@@ -1,0 +1,59 @@
+{
+  "title": "Factoji",
+  "team": "studio yang_g",
+  "summary": "벨트에 섞어 보낸 재료로 감정 이모지를 만드는 공장 설계 게임",
+  "events": [
+    "01",
+    "02"
+  ],
+  "genre": [
+    "공장 설계",
+    "퍼즐"
+  ],
+  "platforms": [
+    "Windows",
+    "Steam"
+  ],
+  "poster": "img/poster.jpg",
+  "cover": "img/cover.jpg",
+  "shots": [
+    {
+      "src": "img/shot1.jpg",
+      "alt": "Factoji: 공장 전체를 멀리서 본 화면. 목표와 보유 재화가 보인다"
+    },
+    {
+      "src": "img/shot2.jpg",
+      "alt": "Factoji: 휴대폰 장치 목록에서 가열 장치를 고르고 홀로그램 설명을 띄운 화면"
+    },
+    {
+      "src": "img/shot3.jpg",
+      "alt": "Factoji: 허브 둘레에서 수증기와 얼음이 팔리는 판매 현황 화면"
+    },
+    {
+      "src": "img/shot4.jpg",
+      "alt": "Factoji: 공장 한 구역을 범위 선택한 화면"
+    },
+    {
+      "src": "img/shot5.jpg",
+      "alt": "Factoji: 해금 30개를 산 해금 보드 화면"
+    }
+  ],
+  "links": [
+    {
+      "label": "Steam",
+      "url": "https://store.steampowered.com/app/5591860/Factoji/"
+    },
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/mmVdGNjJNS"
+    }
+  ],
+  "developers": [
+    {
+      "name": "yangsutae",
+      "affiliation": "Blueprint",
+      "part": "대표",
+      "email": "yangsutae@indiez.org"
+    }
+  ]
+}

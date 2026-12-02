@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- 관리 화면. 관리.cmd(admin/server.py)로 열어야 저장된다. 배포에는 넣지 않는다 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BPI 사이트 관리</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <strong>BPI 사이트 관리</strong>
+  <nav class="tabs" aria-label="관리 메뉴">
+    <a href="#notice" data-tab="notice">공지</a>
+    <a href="#games" data-tab="games">게임</a>
+    <a href="#event" data-tab="event">다음 행사</a>
+    <a href="#check" data-tab="check">확인</a>
+  </nav>
+  <a class="out" href="/index.html" target="_blank" rel="noopener">사이트 열어 보기</a>
+</header>
+
+<div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+<main>
+  <!-- 공지 -->
+  <section id="tab-notice" class="pane" hidden>
+    <aside class="list">
+      <button type="button" class="btn primary" id="notice-new">새 공지</button>
+      <ul id="notice-list"></ul>
+    </aside>
+    <form id="notice-form" class="editor">
+      <h1 id="notice-heading">새 공지</h1>
+      <div class="row">
+        <label>날짜<input type="date" name="date" required></label>
+        <label class="grow">제목<input name="title" required maxlength="120"></label>
+      </div>
+      <div class="split">
+        <label>본문<textarea name="body" rows="20" spellcheck="false"></textarea></label>
+        <div><span class="label">미리보기</span><div id="notice-preview" class="preview md"></div></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="submit">저장</button>
+        <label class="btn" id="notice-image-btn">그림 넣기<input type="file" accept=".jpg,.jpeg,.png,.webp,.gif" id="notice-image" hidden></label>
+        <a class="btn" id="notice-view" target="_blank" rel="noopener" hidden>페이지 보기</a>
+        <button class="btn danger" type="button" id="notice-delete" hidden>삭제</button>
+      </div>
+      <p class="hint" id="notice-image-hint">그림은 한 번 저장한 뒤에 넣을 수 있습니다.</p>
+      <details class="help">
+        <summary>본문 쓰는 법</summary>
+        <ul>
+          <li>줄을 바꾸면 페이지에서도 바뀌고, 빈 줄을 두면 문단이 나뉩니다.</li>
+          <li><code>## 소제목</code> · <code>- 목록</code> · <code>1. 번호 목록</code> · <code>**굵게**</code> · <code>&gt; 인용</code> · <code>---</code> 구분선</li>
+          <li>링크: <code>[보일 글자](https://주소)</code>. 사이트 안 페이지는 <code>[제2회 기록](/events/02/)</code>처럼 /로 시작합니다.</li>
+          <li>그림: "그림 넣기"를 누르면 <code>![설명](파일이름.jpg)</code>이 들어갑니다. 설명은 그림을 못 보는 사람에게 읽어 주는 글입니다.</li>
+          <li>HTML은 글자 그대로 보입니다.</li>
+        </ul>
+      </details>
+    </form>
+  </section>
+
+  <!-- 게임 -->
+  <section id="tab-games" class="pane" hidden>
+    <aside class="list">
+      <button type="button" class="btn primary" id="game-new">새 게임</button>
+      <ul id="game-list"></ul>
+    </aside>
+    <form id="game-form" class="editor">
+      <h1 id="game-heading">새 게임</h1>
+      <div class="row">
+        <label>id (주소에 쓰임)<input name="id" required pattern="[a-z0-9\-]+" placeholder="예: factoji"></label>
+        <label class="grow">이름<input name="title" required></label>
+        <label class="grow">팀<input name="team" required></label>
+      </div>
+      <label>한 줄 소개 (40자 안팎)<input name="summary" required></label>
+      <fieldset><legend>전시 회차</legend><div id="game-events" class="checks"></div></fieldset>
+      <div class="row">
+        <label class="grow">장르 (쉼표로 나눔)<input name="genre" placeholder="퍼즐, 시뮬레이션"></label>
+        <label class="grow">플랫폼 (쉼표로 나눔)<input name="platforms" placeholder="Windows, Android"></label>
+      </div>
+      <label>소개 영상 주소<input name="video" type="url" placeholder="https://youtu.be/…"></label>
+      <div class="images">
+        <div class="image-field" data-key="poster"><span class="label">포스터 (세로 2:3)</span><img alt=""><div class="actions"><label class="btn">그림 고르기<input type="file" accept=".jpg,.jpeg,.png,.webp,.svg" hidden></label><button type="button" class="btn" data-clear>빼기</button></div></div>
+        <div class="image-field" data-key="cover"><span class="label">표지 (16:9, 가로 1280px)</span><img alt=""><div class="actions"><label class="btn">그림 고르기<input type="file" accept=".jpg,.jpeg,.png,.webp,.svg" hidden></label><button type="button" class="btn" data-clear>빼기</button></div></div>
+      </div>
+      <fieldset><legend>화면 그림 (16:9)</legend><div id="game-shots" class="rows"></div>
+        <label class="btn">그림 더하기<input type="file" accept=".jpg,.jpeg,.png,.webp,.svg" id="game-shot-add" hidden multiple></label></fieldset>
+      <fieldset><legend>공식 링크</legend><div id="game-links" class="rows"></div><button type="button" class="btn" id="game-link-add">링크 더하기</button></fieldset>
+      <fieldset><legend>개발자 (공개에 동의한 값만)</legend><div id="game-devs" class="rows"></div><button type="button" class="btn" id="game-dev-add">개발자 더하기</button></fieldset>
+      <div class="actions">
+        <button class="btn primary" type="submit">저장</button>
+        <a class="btn" id="game-view" target="_blank" rel="noopener" hidden>페이지 보기</a>
+        <button class="btn danger" type="button" id="game-delete" hidden>삭제</button>
+      </div>
+      <p class="hint" id="game-image-hint">그림은 한 번 저장한 뒤에 올릴 수 있습니다.</p>
+    </form>
+  </section>
+
+  <!-- 다음 행사 -->
+  <section id="tab-event" class="pane" hidden>
+    <aside class="list">
+      <button type="button" class="btn primary" id="event-new">새 회차 만들기</button>
+      <ul id="event-list"></ul>
+      <p class="hint">지난 회차(고정된 기록)는 여기서 고치지 않습니다.</p>
+    </aside>
+    <form id="event-form" class="editor">
+      <h1 id="event-heading">다음 행사</h1>
+      <p id="event-empty" class="hint">준비 중인 회차가 없습니다. "새 회차 만들기"를 누르세요.</p>
+      <div id="event-fields" hidden>
+        <div class="row">
+          <label>회차<input name="회차" readonly></label>
+          <label class="grow">제목 (첫 줄)<input name="제목" required></label>
+          <label class="grow">부제 (둘째 줄)<input name="부제"></label>
+        </div>
+        <div class="row">
+          <label class="tbd"><span>일정</span><span class="tbd-box"><input type="checkbox" name="tbd"> 미정</span></label>
+          <label>날짜<input type="date" name="날짜" required></label>
+          <label>시작<input type="time" name="시작" required></label>
+          <label>끝<input type="time" name="끝" required></label>
+          <label>참가비<input name="참가비" required></label>
+        </div>
+        <div class="row">
+          <label class="grow">장소<input name="장소" required></label>
+          <label>장소 상세<input name="장소 상세" placeholder="5층 복합공간"></label>
+        </div>
+        <div class="row">
+          <label class="grow">주소<input name="주소"></label>
+          <label class="grow">지도 주소<input name="지도" type="url"></label>
+        </div>
+        <div class="row">
+          <label class="grow">신청 폼 주소<input name="신청" type="url"></label>
+          <label>신청 마감 날짜<input type="date" name="마감날짜"></label>
+          <label>마감 시각<input type="time" name="마감시각"></label>
+        </div>
+        <div class="image-field" data-key="포스터"><span class="label">포스터</span><img alt=""><div class="actions"><label class="btn">그림 고르기<input type="file" accept=".jpg,.jpeg,.png,.webp" hidden></label><button type="button" class="btn" data-clear>빼기</button></div></div>
+        <fieldset><legend>전시 예정작</legend><div id="event-games" class="checks"></div></fieldset>
+        <label>지난 행사 카드 요약 (행사 기록을 올릴 때 채움)<input name="요약"></label>
+        <label>소개와 구역<textarea name="body" rows="16" spellcheck="false"></textarea></label>
+        <details class="help" open>
+          <summary>소개와 구역 쓰는 법</summary>
+          <ul>
+            <li>첫 <code>## </code> 앞의 글이 제목 아래 소개가 됩니다.</li>
+            <li><code>## 참여 방식</code> 아래는 한 줄에 하나씩 <code>- 이름 | 설명 | 태그</code></li>
+            <li><code>## 시간표</code> 아래는 한 줄에 하나씩 <code>- 13:00 내용</code></li>
+            <li>다른 이름의 <code>## 구역</code>은 공지처럼 자유롭게 씁니다.</li>
+          </ul>
+        </details>
+        <div class="actions">
+          <button class="btn primary" type="submit">저장</button>
+          <a class="btn" href="/events/next/index.html" target="_blank" rel="noopener">페이지 보기</a>
+        </div>
+        <p class="hint" id="event-tbd-hint" hidden>일정 미정: 날짜, 시간, 신청 칸이 잠깁니다. 다음 행사 페이지와 휴대폰 아래 막대에는 "일정 미정"이 나오고 신청 단추는 없습니다. 장소와 참가비는 정해졌으면 적고, 아니면 비워 둡니다.</p>
+        <p class="hint">마감 시각을 비우면 그날 23:59까지, 행사 당일이면 행사가 끝날 때까지 신청을 받습니다.</p>
+        <p class="hint" id="event-record-note" hidden>이 회차는 행사 기록(record.md)이 있습니다. 기록은 파일을 직접 고칩니다(README 참고).</p>
+        <iframe id="event-preview" title="다음 행사 페이지 미리보기" src="about:blank"></iframe>
+      </div>
+    </form>
+  </section>
+
+  <!-- 확인 -->
+  <section id="tab-check" class="pane" hidden>
+    <div class="editor">
+      <h1>확인</h1>
+      <p>저장할 때마다 사이트를 다시 만듭니다. 파일을 직접 고친 뒤에는 아래 단추로 다시 만듭니다.</p>
+      <div class="actions"><button class="btn primary" type="button" id="build-run">사이트 다시 만들기</button></div>
+      <pre id="build-log" class="log"></pre>
+      <ul class="links">
+        <li><a href="/index.html" target="_blank" rel="noopener">첫 화면</a></li>
+        <li><a href="/events/next/index.html" target="_blank" rel="noopener">다음 행사</a></li>
+        <li><a href="/events/index.html" target="_blank" rel="noopener">지난 행사</a></li>
+        <li><a href="/notice/index.html" target="_blank" rel="noopener">공지사항</a></li>
+      </ul>
+      <p class="hint">배포(커밋, 푸시)는 이 화면에서 하지 않습니다.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

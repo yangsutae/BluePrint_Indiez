@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- 공지 목록 양식. build.py가 이 파일로 notice/index.html을 만든다. {{rows}}에 notice/<날짜>/notice.md의 제목이 최신순으로 들어간다 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지사항 · 블루프린트 인디즈(BluePrint Indiez, BPI)</title>
+<meta name="description" content="블루프린트 인디즈(BluePrint Indiez, BPI) 의 공지사항입니다. 행사 모집과 기록 공개 소식을 날짜순으로 알립니다.">
+<link rel="canonical" href="https://indiez.org/notice/">
+<meta name="theme-color" content="#23466a">
+<meta property="og:title" content="공지사항 · 블루프린트 인디즈(BluePrint Indiez, BPI)">
+<meta property="og:description" content="블루프린트 인디즈의 행사 모집과 기록 공개 소식.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://indiez.org/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BluePrint Indiez 로고">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body id="top" class="page-event">
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<!-- @header notice -->
+<!-- /@header -->
+
+<main id="content" tabindex="-1">
+<header class="hero dark">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>공지사항</h1>
+      <p class="lead">행사 모집과 기록 공개 소식을 알립니다. 더 빠른 소식은 카카오톡 공지방에서 전합니다.</p>
+    </div>
+  </div>
+</header>
+
+<section id="notice" class="band light" aria-labelledby="notice-title">
+  <div class="wrap">
+    <h2 id="notice-title" class="sr-only">공지 목록</h2>
+    <table class="table info">
+      <thead><tr><th scope="col">날짜</th><th scope="col">공지</th></tr></thead>
+      <tbody>
+        {{rows}}
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<!-- @footer -->
+<!-- /@footer -->
+</body>
+</html>

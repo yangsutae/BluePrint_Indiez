@@ -1,4 +1,2 @@
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+__pycache__/
+_휴지통/

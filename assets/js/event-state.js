@@ -7,4 +7,8 @@
     var until = el.dataset.until, from = el.dataset.from;
     el.hidden = Boolean((until && now >= Date.parse(until)) || (from && now < Date.parse(from)));
   });
+  /* 좁은 화면에서는 다음 행사의 구역(참여 방식, 시간표, 전시 예정작)을 접어 두고 제목만 보인다 */
+  if (matchMedia('(max-width: 820px)').matches) {
+    document.querySelectorAll('details.fold').forEach(function (d) { d.open = false; });
+  }
 })();

@@ -1,0 +1,137 @@
+/* build.py가 만든 파일. 고치지 말고 games/<id>/game.json과 events/<NN>/event.md를 고친다 */
+window.BPI_EVENTS = {
+  "01": {
+    "name": "제1회",
+    "date": "2026.10.02",
+    "url": "events/01/index.html"
+  },
+  "02": {
+    "name": "제2회",
+    "date": "2026.11.28",
+    "url": "events/02/index.html"
+  },
+  "03": {
+    "name": "제3회",
+    "date": "",
+    "url": "events/next/index.html"
+  }
+};
+window.BPI_GAMES = [
+  {
+    "id": "factoji",
+    "title": "Factoji",
+    "team": "studio yang_g",
+    "summary": "벨트에 섞어 보낸 재료로 감정 이모지를 만드는 공장 설계 게임",
+    "events": [
+      "01",
+      "02"
+    ],
+    "genre": [
+      "공장 설계",
+      "퍼즐"
+    ],
+    "platforms": [
+      "Windows",
+      "Steam"
+    ],
+    "poster": "games/factoji/img/poster.jpg",
+    "cover": "games/factoji/img/cover.jpg",
+    "shots": [
+      {
+        "src": "games/factoji/img/shot1.jpg",
+        "alt": "Factoji: 공장 전체를 멀리서 본 화면. 목표와 보유 재화가 보인다"
+      },
+      {
+        "src": "games/factoji/img/shot2.jpg",
+        "alt": "Factoji: 휴대폰 장치 목록에서 가열 장치를 고르고 홀로그램 설명을 띄운 화면"
+      },
+      {
+        "src": "games/factoji/img/shot3.jpg",
+        "alt": "Factoji: 허브 둘레에서 수증기와 얼음이 팔리는 판매 현황 화면"
+      },
+      {
+        "src": "games/factoji/img/shot4.jpg",
+        "alt": "Factoji: 공장 한 구역을 범위 선택한 화면"
+      },
+      {
+        "src": "games/factoji/img/shot5.jpg",
+        "alt": "Factoji: 해금 30개를 산 해금 보드 화면"
+      }
+    ],
+    "links": [
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/5591860/Factoji/"
+      },
+      {
+        "label": "Discord",
+        "url": "https://discord.gg/mmVdGNjJNS"
+      }
+    ],
+    "developers": [
+      {
+        "name": "yangsutae",
+        "affiliation": "Blueprint",
+        "part": "대표",
+        "email": "yangsutae@indiez.org"
+      }
+    ]
+  },
+  {
+    "id": "torizon-telecom",
+    "title": "Torizon Telecom",
+    "team": "SkagoGames",
+    "summary": "텍스트 세계를 탈출하는 텍스트 그래픽 FPS",
+    "poster": "games/torizon-telecom/img/poster.jpg",
+    "genre": [
+      "FPS",
+      "슈팅"
+    ],
+    "platforms": [
+      "Windows",
+      "Steam"
+    ],
+    "events": [
+      "01"
+    ],
+    "cover": "games/torizon-telecom/img/cover.jpg",
+    "shots": [
+      {
+        "src": "games/torizon-telecom/img/shot0.jpg",
+        "alt": "Torizon Telecom: 초록 Wall 글자 벽이 늘어선 복도의 캠페인 장면"
+      },
+      {
+        "src": "games/torizon-telecom/img/shot1.jpg",
+        "alt": "Torizon Telecom: Wall과 Floor 글자로 지은 복도에서 권총을 든 캠페인 장면"
+      },
+      {
+        "src": "games/torizon-telecom/img/shot2.jpg",
+        "alt": "Torizon Telecom: Building 글자로 지은 건물 사이에서 붉은 화살표가 날아오는 캠페인 장면"
+      },
+      {
+        "src": "games/torizon-telecom/img/shot3.jpg",
+        "alt": "Torizon Telecom: 글자로 이루어진 넓은 구역을 내려다보는 캠페인 장면"
+      },
+      {
+        "src": "games/torizon-telecom/img/shot4.jpg",
+        "alt": "Torizon Telecom: 무기 선택 바퀴를 연 멀티플레이 장면"
+      },
+      {
+        "src": "games/torizon-telecom/img/shot5.jpg",
+        "alt": "Torizon Telecom: 체력이 위험 단계라 화면이 주황빛으로 물든 멀티플레이 장면"
+      },
+      {
+        "src": "games/torizon-telecom/img/shot6.jpg",
+        "alt": "Torizon Telecom: 도끼로 적을 맞혀 Hit 150이 뜬 멀티플레이 장면"
+      }
+    ],
+    "developers": [
+      {
+        "name": "최예찬 (!CyberApex)",
+        "affiliation": "SkagoGames",
+        "part": "대표",
+        "email": "jacksoworld@naver.com"
+      }
+    ]
+  }
+];
