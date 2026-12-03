@@ -1,0 +1,56 @@
+{
+  "title": "찹츄:치와와개판오분전언찹츄찹찹츄",
+  "team": "정상인",
+  "summary": "카드 10장을 모아 찹츄가 되어 다음턴 까지 버텨 승리하거나 모두를 처치하면 되는 막장 카드 게임입니다.",
+  "events": [
+    "02"
+  ],
+  "genre": [
+    "카드"
+  ],
+  "platforms": [
+    "PC",
+    "모바일"
+  ],
+  "poster": "img/poster.jpg",
+  "cover": "img/cover.jpg",
+  "video": "https://www.youtube.com/watch?v=aq2EcfDSYQg",
+  "developers": [
+    {
+      "name": "전창환",
+      "affiliation": "울산대",
+      "part": "팀장, 메인 기획, 프로그래밍(멀티, 프론트)",
+      "email": "imchanghong15@gmail.com"
+    },
+    {
+      "name": "고도현",
+      "affiliation": "울산대",
+      "part": "연출 기획",
+      "email": ""
+    },
+    {
+      "name": "김도현",
+      "affiliation": "울산대",
+      "part": "메인 아트",
+      "email": ""
+    },
+    {
+      "name": "노희건",
+      "affiliation": "울산대",
+      "part": "프로그래밍(카드, 게임 규칙, 로직)",
+      "email": ""
+    },
+    {
+      "name": "김효정",
+      "affiliation": "울산대",
+      "part": "UI 디자인",
+      "email": ""
+    },
+    {
+      "name": "문희강",
+      "affiliation": "울산대",
+      "part": "QA, 카드 db 관리, 서브 기획",
+      "email": ""
+    }
+  ]
+}

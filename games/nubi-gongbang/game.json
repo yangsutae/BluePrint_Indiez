@@ -1,0 +1,55 @@
+{
+  "title": "누비 공방",
+  "team": "미니론",
+  "summary": "나만의 빌드를 만드는 블록 퍼즐",
+  "events": [
+    "02"
+  ],
+  "genre": [
+    "캐주얼",
+    "전략",
+    "로그라이크"
+  ],
+  "platforms": [
+    "Android",
+    "iOS"
+  ],
+  "poster": "img/poster.jpg",
+  "cover": "img/cover.jpg",
+  "shots": [
+    {
+      "src": "img/shot1.jpg",
+      "alt": "누비 공방: 이어 짓기와 새로 짓기, 도감, 순위, 일지 단추가 놓인 첫 화면"
+    },
+    {
+      "src": "img/shot2.jpg",
+      "alt": "누비 공방: 겹누비 감침질로 주문을 완료한 밤 판의 퍼즐 화면"
+    },
+    {
+      "src": "img/shot3.jpg",
+      "alt": "누비 공방: 매화가 핀 빈 판에 조각을 놓기 전의 퍼즐 화면"
+    },
+    {
+      "src": "img/shot4.jpg",
+      "alt": "누비 공방: 시침핀, 감침 실, 매듭실 같은 도구와 본을 사는 장터 화면"
+    }
+  ],
+  "links": [
+    {
+      "label": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.miniron.nubi"
+    },
+    {
+      "label": "TestFlight (iOS)",
+      "url": "https://testflight.apple.com/join/VjXjU7v6"
+    }
+  ],
+  "developers": [
+    {
+      "name": "김민철",
+      "affiliation": "부경대학교",
+      "part": "",
+      "email": "miniron0116@gmail.com"
+    }
+  ]
+}

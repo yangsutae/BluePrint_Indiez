@@ -140,6 +140,62 @@ window.BPI_GAMES = [
     ]
   },
   {
+    "id": "nubi-gongbang",
+    "title": "누비 공방",
+    "team": "미니론",
+    "summary": "나만의 빌드를 만드는 블록 퍼즐",
+    "events": [
+      "02"
+    ],
+    "genre": [
+      "캐주얼",
+      "전략",
+      "로그라이크"
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "poster": "games/nubi-gongbang/img/poster.jpg",
+    "cover": "games/nubi-gongbang/img/cover.jpg",
+    "shots": [
+      {
+        "src": "games/nubi-gongbang/img/shot1.jpg",
+        "alt": "누비 공방: 이어 짓기와 새로 짓기, 도감, 순위, 일지 단추가 놓인 첫 화면"
+      },
+      {
+        "src": "games/nubi-gongbang/img/shot2.jpg",
+        "alt": "누비 공방: 겹누비 감침질로 주문을 완료한 밤 판의 퍼즐 화면"
+      },
+      {
+        "src": "games/nubi-gongbang/img/shot3.jpg",
+        "alt": "누비 공방: 매화가 핀 빈 판에 조각을 놓기 전의 퍼즐 화면"
+      },
+      {
+        "src": "games/nubi-gongbang/img/shot4.jpg",
+        "alt": "누비 공방: 시침핀, 감침 실, 매듭실 같은 도구와 본을 사는 장터 화면"
+      }
+    ],
+    "links": [
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.miniron.nubi"
+      },
+      {
+        "label": "TestFlight (iOS)",
+        "url": "https://testflight.apple.com/join/VjXjU7v6"
+      }
+    ],
+    "developers": [
+      {
+        "name": "김민철",
+        "affiliation": "부경대학교",
+        "part": "",
+        "email": "miniron0116@gmail.com"
+      }
+    ]
+  },
+  {
     "id": "roulette-warrior",
     "title": "룰렛전사김전사",
     "team": "GIZMO",
@@ -225,6 +281,63 @@ window.BPI_GAMES = [
         "name": "박시은",
         "affiliation": "GIZMO",
         "part": "아트",
+        "email": ""
+      }
+    ]
+  },
+  {
+    "id": "chapchu",
+    "title": "찹츄:치와와개판오분전언찹츄찹찹츄",
+    "team": "정상인",
+    "summary": "카드 10장을 모아 찹츄가 되어 다음턴 까지 버텨 승리하거나 모두를 처치하면 되는 막장 카드 게임입니다.",
+    "events": [
+      "02"
+    ],
+    "genre": [
+      "카드"
+    ],
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
+    "poster": "games/chapchu/img/poster.jpg",
+    "cover": "games/chapchu/img/cover.jpg",
+    "video": "https://www.youtube.com/watch?v=aq2EcfDSYQg",
+    "developers": [
+      {
+        "name": "전창환",
+        "affiliation": "울산대",
+        "part": "팀장, 메인 기획, 프로그래밍(멀티, 프론트)",
+        "email": "imchanghong15@gmail.com"
+      },
+      {
+        "name": "고도현",
+        "affiliation": "울산대",
+        "part": "연출 기획",
+        "email": ""
+      },
+      {
+        "name": "김도현",
+        "affiliation": "울산대",
+        "part": "메인 아트",
+        "email": ""
+      },
+      {
+        "name": "노희건",
+        "affiliation": "울산대",
+        "part": "프로그래밍(카드, 게임 규칙, 로직)",
+        "email": ""
+      },
+      {
+        "name": "김효정",
+        "affiliation": "울산대",
+        "part": "UI 디자인",
+        "email": ""
+      },
+      {
+        "name": "문희강",
+        "affiliation": "울산대",
+        "part": "QA, 카드 db 관리, 서브 기획",
         "email": ""
       }
     ]
