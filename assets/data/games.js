@@ -405,8 +405,32 @@ window.BPI_GAMES = [
       {
         "name": "Myojangii",
         "affiliation": "Cluko",
-        "part": "디렉터, 프로듀서",
+        "part": "PD",
         "email": "myo@clukostudio.com"
+      },
+      {
+        "name": "KimBaBa",
+        "affiliation": "Cluko",
+        "part": "AD, 캐릭터 아트",
+        "email": "kimbaba@clukostudio.com"
+      },
+      {
+        "name": "BuBi",
+        "affiliation": "Cluko",
+        "part": "배경 아트, 레벨 디자인",
+        "email": "bubi@clukostudio.com"
+      },
+      {
+        "name": "skyblueue",
+        "affiliation": "Cluko",
+        "part": "2D 아트, UI/UX 디자인",
+        "email": "skyblueue@clukostudio.com"
+      },
+      {
+        "name": "Jjijimi",
+        "affiliation": "Cluko",
+        "part": "프로그래밍, 게임 디자인",
+        "email": "jjijimi@clukostudio.com"
       }
     ]
   },
