@@ -343,6 +343,74 @@ window.BPI_GAMES = [
     ]
   },
   {
+    "id": "parruits",
+    "title": "PARRUITS!",
+    "team": "Cluko",
+    "summary": "과일로 변신한 앵무새들이 서로를 섬 밖으로 밀쳐 내는 2~6인 파티 난투",
+    "events": [
+      "01"
+    ],
+    "genre": [
+      "파티 게임",
+      "난투"
+    ],
+    "platforms": [
+      "Windows",
+      "Steam"
+    ],
+    "poster": "games/parruits/img/poster.jpg",
+    "cover": "games/parruits/img/cover.jpg",
+    "shots": [
+      {
+        "src": "games/parruits/img/shot1.jpg",
+        "alt": "PARRUITS!: 섬 위에 보라색 장판이 깔리고 플레이어마다 넉백 수치가 보이는 대전 화면"
+      },
+      {
+        "src": "games/parruits/img/shot2.jpg",
+        "alt": "PARRUITS!: 두리안으로 변신한 앵무새가 가시 열매를 퍼뜨리는 화면"
+      },
+      {
+        "src": "games/parruits/img/shot3.jpg",
+        "alt": "PARRUITS!: 라운드 사이에 차례대로 업그레이드 카드를 고르는 화면"
+      },
+      {
+        "src": "games/parruits/img/shot4.jpg",
+        "alt": "PARRUITS!: 여섯 레인에 짐과 장애물이 쌓인 달리기 경기의 READY 화면"
+      },
+      {
+        "src": "games/parruits/img/shot5.jpg",
+        "alt": "PARRUITS!: 얕은 바다의 모래섬에서 점수를 겨루는 화면"
+      }
+    ],
+    "video": "https://www.youtube.com/watch?v=s0pMzMwvKgE",
+    "links": [
+      {
+        "label": "웹사이트",
+        "url": "https://clukostudio.com/"
+      },
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4981660/PARRUITS/"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/clukostudio"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/clukostudio/"
+      }
+    ],
+    "developers": [
+      {
+        "name": "Myojangii",
+        "affiliation": "Cluko",
+        "part": "디렉터, 프로듀서",
+        "email": "myo@clukostudio.com"
+      }
+    ]
+  },
+  {
     "id": "torizon-telecom",
     "title": "Torizon Telecom",
     "team": "SkagoGames",
