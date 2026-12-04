@@ -19,6 +19,18 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://indiez.org/games/santa-factory/">
 <link rel="alternate" type="application/rss+xml" title="블루프린트 인디즈 공지사항" href="https://indiez.org/rss.xml">
+<!-- 구글 애널리틱스(GA4). indiez.org에서만 보낸다(로컬 미리보기와 관리 화면은 집계하지 않음). data-ga가 붙은 단추를 누르면 cta_click 이벤트 -->
+<script>
+if (/(^|\.)indiez\.org$/.test(location.hostname)) {
+  (function (id) {
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', id);
+    document.addEventListener('click', function (e) { var a = e.target.closest('[data-ga]'); if (a) gtag('event', 'cta_click', { cta: a.dataset.ga }); });
+  })('G-7H299WHVLZ');
+}
+</script>
 
 <!-- /@head -->
 <script type="application/ld+json">
