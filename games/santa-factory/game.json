@@ -1,0 +1,51 @@
+{
+  "title": "산타 팩토리 (Santa Factory)",
+  "team": "WONDER FORGE",
+  "summary": "아이들의 편지를 읽고 장난감을 만들며 산타의 공장에서 탈출할 방법을 찾는 게임",
+  "events": [
+    "02"
+  ],
+  "genre": [
+    "공포 시뮬레이션",
+    "타이쿤"
+  ],
+  "platforms": [
+    "Windows"
+  ],
+  "poster": "img/poster.jpg",
+  "cover": "img/cover.jpg",
+  "shots": [
+    {
+      "src": "img/shot1.jpg",
+      "alt": "산타 팩토리: 아이의 편지를 보며 머리, 팔, 다리 부품을 이어 붙이는 장난감 조립 화면"
+    },
+    {
+      "src": "img/shot2.jpg",
+      "alt": "산타 팩토리: 전구 줄과 작업대가 늘어선 어두운 공장 내부"
+    },
+    {
+      "src": "img/shot3.jpg",
+      "alt": "산타 팩토리: 남은 시간이 흐르는 가운데 컨베이어 위 기차 장난감을 집어 드는 색칠 공정 화면"
+    }
+  ],
+  "links": [
+    {
+      "label": "데모 다운로드 (네이버 MYBOX)",
+      "url": "https://naver.me/51utluws"
+    }
+  ],
+  "developers": [
+    {
+      "name": "윤기주",
+      "affiliation": "",
+      "part": "팀장, 개발, 모델링",
+      "email": "hydrozen1178@gmail.com"
+    },
+    {
+      "name": "김혜찬",
+      "affiliation": "",
+      "part": "게임 기획, 대사",
+      "email": ""
+    }
+  ]
+}
